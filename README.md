@@ -6,8 +6,8 @@ Open it on GitHub Pages at [eastonjudecox-png.github.io/hockey-workout](https://
 
 ## What’s inside
 
-- **Today** — daily 20 push-ups (elbows tucked at 45°), the day’s off-ice work and ODR drill, Northern games, and co-ed youth ice.
-- **Week** — the next 7 days, an upcoming Junior Red games strip (including games outside this week), `.ics` import, and manual add.
+- **Today** — today’s date, the day’s game or the next Northern game, 20 push-ups (elbows tucked at 45°), the day’s workout checklist, and today’s youth ODR windows.
+- **Week** — a Monday–Sunday day picker, upcoming Northern games, TeamSnap or Apple Calendar sync, and manual add.
 - **ODR** — Ramsden Park, North Toronto Memorial Community Centre, and Hodgson Skating Rink from City of Toronto Open Data (refreshed Dec 10, 2026, through Jan 21, 2027), plus phone edits saved on the device.
 - **Rink** — a Three.js rink (2D canvas if WebGL or the network is unavailable) with cones, pucks, and drill presets. Drill cue cards sit behind **Drill Cues**.
 - **Progress** — streak, sessions, push-up log from 20 toward 30, profile, and optional extras.

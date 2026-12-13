@@ -615,3 +615,68 @@ export function mergeICS(existing, incoming) {
   }
   return next;
 }
+
+function icsEscape(value) {
+  return String(value || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\n/g, '\\n')
+    .replace(/,/g, '\\,')
+    .replace(/;/g, '\\;');
+}
+
+function icsStamp(date) {
+  return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+}
+
+function icsDate(iso) {
+  return String(iso || '').replace(/-/g, '');
+}
+
+function icsClock(iso, time) {
+  const [hour, minute] = String(time || '00:00').split(':');
+  return `${icsDate(iso)}T${String(hour).padStart(2, '0')}${String(minute || '00').padStart(2, '0')}00`;
+}
+
+export function exportTeamICS(schedule) {
+  const stamp = icsStamp(new Date());
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Easton Cox//Hockey Workout//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:Northern Red Knights'
+  ];
+  for (const event of teamEvents(schedule)) {
+    const uid = String(event.id).replace(/[^\w.-]/g, '-');
+    const summary = event.type === 'playoff'
+      ? `Northern Red Knights · ${event.round || 'Playoffs'}`
+      : event.type === 'practice'
+        ? `Northern Red Knights · ${event.opponent || 'Practice'}`
+        : `Northern Red Knights vs ${event.opponent || 'TBA'}`;
+    const description = [
+      event.team,
+      event.dismiss ? `Leave school at ${formatTime(event.dismiss)}` : '',
+      event.status === 'tba' ? 'Time TBA' : ''
+    ].filter(Boolean).join('\\n');
+    lines.push('BEGIN:VEVENT');
+    lines.push(`UID:${uid}@hockey-workout`);
+    lines.push(`DTSTAMP:${stamp}`);
+    if (!event.time) {
+      lines.push(`DTSTART;VALUE=DATE:${icsDate(event.date)}`);
+      lines.push(`DTEND;VALUE=DATE:${icsDate(addDays(event.endDate || event.date, 1))}`);
+    } else {
+      const end = new Date(`${event.date}T${event.time}:00`);
+      end.setMinutes(end.getMinutes() + 90);
+      const endClock = `${icsDate(toISO(end))}T${String(end.getHours()).padStart(2, '0')}${String(end.getMinutes()).padStart(2, '0')}00`;
+      lines.push(`DTSTART:${icsClock(event.date, event.time)}`);
+      lines.push(`DTEND:${endClock}`);
+    }
+    lines.push(`SUMMARY:${icsEscape(summary)}`);
+    if (event.location && event.location !== 'TBA') lines.push(`LOCATION:${icsEscape(event.location)}`);
+    if (description) lines.push(`DESCRIPTION:${description}`);
+    lines.push('END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+}
