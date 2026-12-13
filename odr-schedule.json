@@ -1,0 +1,1942 @@
+{
+  "source": "City of Toronto Open Data",
+  "refreshed": "2026-12-10",
+  "coverage": {
+    "start": "2026-12-10",
+    "end": "2027-01-21"
+  },
+  "rinks": [
+    {
+      "id": "ramsden",
+      "name": "Ramsden Park",
+      "aka": "Ramsden Arena at Rosedale",
+      "address": "1020 Yonge St",
+      "locationId": 167,
+      "url": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=167",
+      "slots": [
+        {
+          "id": "ramsden-001",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "18:00",
+          "end": "20:00",
+          "weekday": 3,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-002",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "17:30",
+          "end": "19:00",
+          "weekday": 4,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-003",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "19:45",
+          "end": "20:45",
+          "dates": [
+            "2027-01-08",
+            "2027-01-15"
+          ]
+        },
+        {
+          "id": "ramsden-004",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "19:45",
+          "end": "20:45",
+          "dates": [
+            "2026-12-12",
+            "2026-12-19"
+          ]
+        },
+        {
+          "id": "ramsden-005",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "18:00",
+          "end": "20:00",
+          "dates": [
+            "2027-01-09",
+            "2027-01-16"
+          ]
+        },
+        {
+          "id": "ramsden-006",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "18:00",
+          "end": "19:30",
+          "weekday": 0,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-007",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "17:00",
+          "end": "19:00",
+          "dates": [
+            "2026-12-22",
+            "2026-12-29"
+          ]
+        },
+        {
+          "id": "ramsden-008",
+          "verified": true,
+          "gender": "girls",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "13:30",
+          "end": "15:30",
+          "dates": [
+            "2026-12-24"
+          ]
+        },
+        {
+          "id": "ramsden-009",
+          "verified": true,
+          "gender": "girls",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "11:30",
+          "end": "13:00",
+          "dates": [
+            "2026-12-26"
+          ]
+        },
+        {
+          "id": "ramsden-010",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "13:00",
+          "end": "15:30",
+          "dates": [
+            "2026-12-26"
+          ]
+        },
+        {
+          "id": "ramsden-011",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "20:00",
+          "end": "22:00",
+          "dates": [
+            "2026-12-28"
+          ]
+        },
+        {
+          "id": "ramsden-012",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "13:30",
+          "end": "16:00",
+          "dates": [
+            "2026-12-31"
+          ]
+        },
+        {
+          "id": "ramsden-013",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "16:00",
+          "end": "18:00",
+          "dates": [
+            "2027-01-01"
+          ]
+        },
+        {
+          "id": "ramsden-014",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 18,
+          "ageLabel": "13–18",
+          "start": "13:00",
+          "end": "15:30",
+          "dates": [
+            "2027-01-02"
+          ]
+        },
+        {
+          "id": "ramsden-015",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12",
+          "start": "16:30",
+          "end": "18:45",
+          "dates": [
+            "2026-12-11",
+            "2026-12-18"
+          ]
+        },
+        {
+          "id": "ramsden-016",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12",
+          "start": "12:00",
+          "end": "13:30",
+          "weekday": 6,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-017",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12",
+          "start": "12:00",
+          "end": "14:00",
+          "dates": [
+            "2026-12-13",
+            "2026-12-20"
+          ]
+        },
+        {
+          "id": "ramsden-018",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12 w/ caregiver",
+          "start": "15:30",
+          "end": "17:30",
+          "weekday": 1,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-019",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12 w/ caregiver",
+          "start": "15:30",
+          "end": "18:45",
+          "weekday": 2,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-020",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12 w/ caregiver",
+          "start": "15:30",
+          "end": "18:00",
+          "weekday": 3,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-021",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12 w/ caregiver",
+          "start": "15:30",
+          "end": "17:30",
+          "weekday": 4,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-022",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12 w/ caregiver",
+          "start": "15:30",
+          "end": "16:30",
+          "weekday": 5,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-023",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12 w/ caregiver",
+          "start": "16:00",
+          "end": "18:00",
+          "weekday": 6,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-024",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12 w/ caregiver",
+          "start": "09:00",
+          "end": "10:00",
+          "dates": [
+            "2027-01-09",
+            "2027-01-16"
+          ],
+          "note": "January only"
+        },
+        {
+          "id": "ramsden-025",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12 w/ caregiver",
+          "start": "16:00",
+          "end": "18:00",
+          "weekday": 0,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-026",
+          "verified": true,
+          "gender": "coed",
+          "program": "Shinny",
+          "group": "allages",
+          "ageMin": 6,
+          "ageMax": 99,
+          "ageLabel": "6+",
+          "start": "09:00",
+          "end": "15:30",
+          "weekday": 1,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-027",
+          "verified": true,
+          "gender": "coed",
+          "program": "Shinny",
+          "group": "allages",
+          "ageMin": 6,
+          "ageMax": 99,
+          "ageLabel": "6+",
+          "start": "09:00",
+          "end": "15:30",
+          "weekday": 2,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-028",
+          "verified": true,
+          "gender": "coed",
+          "program": "Shinny",
+          "group": "allages",
+          "ageMin": 6,
+          "ageMax": 99,
+          "ageLabel": "6+",
+          "start": "09:00",
+          "end": "15:30",
+          "weekday": 3,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-029",
+          "verified": true,
+          "gender": "coed",
+          "program": "Shinny",
+          "group": "allages",
+          "ageMin": 6,
+          "ageMax": 99,
+          "ageLabel": "6+",
+          "start": "09:00",
+          "end": "15:30",
+          "weekday": 4,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-030",
+          "verified": true,
+          "gender": "coed",
+          "program": "Shinny",
+          "group": "allages",
+          "ageMin": 6,
+          "ageMax": 99,
+          "ageLabel": "6+",
+          "start": "09:00",
+          "end": "15:30",
+          "weekday": 5,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-031",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "22:00",
+          "note": "2nd pad",
+          "weekday": 0,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-032",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "22:00",
+          "note": "2nd pad",
+          "weekday": 1,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-033",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "22:00",
+          "note": "2nd pad",
+          "weekday": 2,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-034",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "22:00",
+          "note": "2nd pad",
+          "weekday": 3,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-035",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "22:00",
+          "note": "2nd pad",
+          "weekday": 4,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-036",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "22:00",
+          "note": "2nd pad",
+          "weekday": 5,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "ramsden-037",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "22:00",
+          "note": "2nd pad",
+          "weekday": 6,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "north-toronto",
+      "name": "North Toronto Memorial Community Centre",
+      "aka": "",
+      "address": "200 Eglinton Ave W",
+      "locationId": 189,
+      "url": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=189",
+      "slots": [
+        {
+          "id": "north-toronto-038",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "17:30",
+          "end": "19:00",
+          "weekday": 1,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-039",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "17:30",
+          "end": "19:00",
+          "weekday": 3,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-040",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "17:30",
+          "end": "19:00",
+          "weekday": 5,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-041",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "17:30",
+          "end": "19:00",
+          "weekday": 6,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-042",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "17:30",
+          "end": "19:00",
+          "weekday": 0,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-043",
+          "verified": true,
+          "gender": "girls",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "17:30",
+          "end": "19:00",
+          "weekday": 2,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-044",
+          "verified": true,
+          "gender": "girls",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "17:30",
+          "end": "19:00",
+          "weekday": 4,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-045",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12",
+          "start": "15:00",
+          "end": "16:30",
+          "weekday": 1,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-046",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12",
+          "start": "15:00",
+          "end": "16:30",
+          "weekday": 3,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-047",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12",
+          "start": "15:00",
+          "end": "16:30",
+          "weekday": 5,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-048",
+          "verified": true,
+          "gender": "girls",
+          "program": "Child Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12",
+          "start": "15:00",
+          "end": "16:30",
+          "dates": [
+            "2026-12-10",
+            "2026-12-15",
+            "2026-12-17"
+          ]
+        },
+        {
+          "id": "north-toronto-049",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12",
+          "start": "13:45",
+          "end": "16:30",
+          "weekday": 6,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-050",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child Shinny",
+          "group": "child",
+          "ageMin": 6,
+          "ageMax": 12,
+          "ageLabel": "6–12",
+          "start": "13:45",
+          "end": "16:30",
+          "weekday": 0,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-051",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "14:00",
+          "weekday": 1,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-052",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "14:00",
+          "weekday": 2,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-053",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "14:00",
+          "weekday": 3,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-054",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "14:00",
+          "weekday": 4,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-055",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "14:00",
+          "weekday": 5,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-056",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "14:00",
+          "weekday": 6,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-057",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "14:30",
+          "end": "18:30",
+          "weekday": 1,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-058",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "14:30",
+          "end": "18:30",
+          "weekday": 2,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-059",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "14:30",
+          "end": "18:30",
+          "weekday": 3,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-060",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "14:30",
+          "end": "18:30",
+          "weekday": 4,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-061",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "14:30",
+          "end": "18:30",
+          "weekday": 5,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-062",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "14:30",
+          "end": "18:30",
+          "weekday": 6,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-063",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "19:00",
+          "end": "21:15",
+          "weekday": 1,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-064",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "19:00",
+          "end": "21:15",
+          "weekday": 2,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-065",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "19:00",
+          "end": "21:15",
+          "weekday": 3,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-066",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "19:00",
+          "end": "21:15",
+          "weekday": 4,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-067",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "19:00",
+          "end": "21:15",
+          "weekday": 5,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-068",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "19:00",
+          "end": "21:15",
+          "weekday": 6,
+          "from": "2026-12-10",
+          "to": "2027-01-21",
+          "except": [
+            [
+              "2026-12-21",
+              "2027-01-03"
+            ]
+          ]
+        },
+        {
+          "id": "north-toronto-069",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "13:00",
+          "dates": [
+            "2026-12-13",
+            "2026-12-20"
+          ]
+        },
+        {
+          "id": "north-toronto-070",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "17:15",
+          "end": "21:15",
+          "dates": [
+            "2026-12-13",
+            "2026-12-20"
+          ]
+        },
+        {
+          "id": "north-toronto-071",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "14:00",
+          "dates": [
+            "2027-01-10",
+            "2027-01-17"
+          ]
+        },
+        {
+          "id": "north-toronto-072",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "14:30",
+          "end": "18:30",
+          "dates": [
+            "2027-01-10",
+            "2027-01-17"
+          ]
+        },
+        {
+          "id": "north-toronto-073",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "17:30",
+          "end": "19:00",
+          "dates": [
+            "2026-12-21",
+            "2026-12-23",
+            "2026-12-28",
+            "2026-12-30"
+          ]
+        },
+        {
+          "id": "north-toronto-074",
+          "verified": true,
+          "gender": "girls",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "17:30",
+          "end": "19:00",
+          "dates": [
+            "2026-12-22",
+            "2026-12-29"
+          ]
+        },
+        {
+          "id": "north-toronto-075",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "14:00",
+          "end": "18:00",
+          "dates": [
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-26",
+            "2027-01-01"
+          ]
+        },
+        {
+          "id": "north-toronto-076",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "14:00",
+          "end": "20:00",
+          "dates": [
+            "2026-12-31"
+          ]
+        },
+        {
+          "id": "north-toronto-077",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "17:30",
+          "end": "19:00",
+          "dates": [
+            "2026-12-27",
+            "2027-01-02",
+            "2027-01-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hodgson",
+      "name": "Hodgson Skating Rink",
+      "aka": "Hodgson Public School",
+      "address": "276 Davisville Ave",
+      "locationId": 1220,
+      "url": "https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/parks-and-recreation-facilities/location/?id=1220",
+      "youthUnconfirmedFrom": "2027-01-04",
+      "note": "Youth Shinny (13–17) from Jan 4, 2027 onward has not yet been posted by the City of Toronto. Leisure skate times are posted.",
+      "slots": [
+        {
+          "id": "hodgson-078",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "16:30",
+          "end": "17:45",
+          "weekday": 1,
+          "from": "2026-12-10",
+          "to": "2027-01-03"
+        },
+        {
+          "id": "hodgson-079",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "16:30",
+          "end": "18:30",
+          "weekday": 2,
+          "from": "2026-12-10",
+          "to": "2027-01-03"
+        },
+        {
+          "id": "hodgson-080",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "16:30",
+          "end": "17:15",
+          "dates": [
+            "2026-12-10",
+            "2026-12-17"
+          ]
+        },
+        {
+          "id": "hodgson-081",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "18:30",
+          "end": "20:30",
+          "dates": [
+            "2026-12-11",
+            "2026-12-18"
+          ]
+        },
+        {
+          "id": "hodgson-082",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "12:00",
+          "end": "13:30",
+          "weekday": 6,
+          "from": "2026-12-10",
+          "to": "2027-01-03",
+          "except": [
+            [
+              "2026-12-26",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "hodgson-083",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "17:00",
+          "end": "19:00",
+          "weekday": 6,
+          "from": "2026-12-10",
+          "to": "2027-01-03",
+          "except": [
+            [
+              "2026-12-26",
+              "2026-12-26"
+            ]
+          ]
+        },
+        {
+          "id": "hodgson-084",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "12:00",
+          "end": "13:45",
+          "weekday": 0,
+          "from": "2026-12-10",
+          "to": "2027-01-03"
+        },
+        {
+          "id": "hodgson-085",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "16:00",
+          "end": "17:45",
+          "weekday": 0,
+          "from": "2026-12-10",
+          "to": "2027-01-03"
+        },
+        {
+          "id": "hodgson-086",
+          "verified": true,
+          "gender": "coed",
+          "program": "Youth Shinny",
+          "group": "youth",
+          "ageMin": 13,
+          "ageMax": 17,
+          "ageLabel": "13–17",
+          "start": "14:00",
+          "end": "18:00",
+          "dates": [
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-26",
+            "2026-12-31",
+            "2027-01-01"
+          ]
+        },
+        {
+          "id": "hodgson-087",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child Shinny",
+          "group": "child",
+          "ageMin": 1,
+          "ageMax": 12,
+          "ageLabel": "1–12",
+          "start": "12:00",
+          "end": "14:00",
+          "dates": [
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-26",
+            "2026-12-31",
+            "2027-01-01"
+          ]
+        },
+        {
+          "id": "hodgson-088",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver",
+          "group": "child",
+          "ageMin": 1,
+          "ageMax": 12,
+          "ageLabel": "1–12 w/ caregiver",
+          "start": "18:30",
+          "end": "20:30",
+          "weekday": 2,
+          "from": "2027-01-05",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-089",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver",
+          "group": "child",
+          "ageMin": 1,
+          "ageMax": 12,
+          "ageLabel": "1–12 w/ caregiver",
+          "start": "16:30",
+          "end": "18:30",
+          "weekday": 3,
+          "from": "2027-01-05",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-090",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver",
+          "group": "child",
+          "ageMin": 1,
+          "ageMax": 12,
+          "ageLabel": "1–12 w/ caregiver",
+          "start": "16:30",
+          "end": "18:30",
+          "weekday": 5,
+          "from": "2027-01-05",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-091",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver",
+          "group": "child",
+          "ageMin": 1,
+          "ageMax": 12,
+          "ageLabel": "1–12 w/ caregiver",
+          "start": "09:00",
+          "end": "12:00",
+          "weekday": 6,
+          "from": "2027-01-05",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-092",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver",
+          "group": "child",
+          "ageMin": 1,
+          "ageMax": 12,
+          "ageLabel": "1–12 w/ caregiver",
+          "start": "13:30",
+          "end": "15:30",
+          "weekday": 6,
+          "from": "2027-01-05",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-093",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver",
+          "group": "child",
+          "ageMin": 1,
+          "ageMax": 12,
+          "ageLabel": "1–12 w/ caregiver",
+          "start": "19:00",
+          "end": "20:00",
+          "weekday": 6,
+          "from": "2027-01-05",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-094",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver",
+          "group": "child",
+          "ageMin": 1,
+          "ageMax": 12,
+          "ageLabel": "1–12 w/ caregiver",
+          "start": "09:00",
+          "end": "10:00",
+          "weekday": 0,
+          "from": "2027-01-05",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-095",
+          "verified": true,
+          "gender": "coed",
+          "program": "Child w/ Caregiver",
+          "group": "child",
+          "ageMin": 1,
+          "ageMax": 12,
+          "ageLabel": "1–12 w/ caregiver",
+          "start": "13:45",
+          "end": "16:00",
+          "weekday": 0,
+          "from": "2027-01-05",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-096",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "16:30",
+          "end": "22:00",
+          "weekday": 1,
+          "from": "2026-12-10",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-097",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "16:30",
+          "end": "22:00",
+          "weekday": 2,
+          "from": "2026-12-10",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-098",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "16:30",
+          "end": "22:00",
+          "weekday": 3,
+          "from": "2026-12-10",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-099",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "16:30",
+          "end": "22:00",
+          "weekday": 4,
+          "from": "2026-12-10",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-100",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "16:30",
+          "end": "22:00",
+          "weekday": 5,
+          "from": "2026-12-10",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-101",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "22:00",
+          "weekday": 6,
+          "from": "2026-12-10",
+          "to": "2027-01-21"
+        },
+        {
+          "id": "hodgson-102",
+          "verified": true,
+          "gender": "coed",
+          "program": "Leisure Skate",
+          "group": "leisure",
+          "ageMin": 0,
+          "ageMax": 99,
+          "ageLabel": "All ages",
+          "start": "09:00",
+          "end": "22:00",
+          "weekday": 0,
+          "from": "2026-12-10",
+          "to": "2027-01-21"
+        }
+      ]
+    }
+  ]
+}
