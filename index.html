@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#071018">
+  <meta name="theme-color" content="#060b12">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -25,21 +25,29 @@
 <body>
   <header class="top">
     <button type="button" class="profile" id="profile-btn">
-      <span class="profile-name" id="profile-name-label">Easton Cox</span>
-      <span class="profile-sub" id="profile-sub-label">#14 Northern Secondary · #10 Leaside</span>
-      <span class="profile-sub" id="profile-meta-label">5'6" · 9% body fat</span>
+      <span class="jersey" id="jersey-badge" aria-hidden="true">14</span>
+      <span class="profile-copy">
+        <span class="profile-name" id="profile-name-label">Easton Cox</span>
+        <span class="profile-sub" id="profile-sub-label">Northern #14 · Leaside #10</span>
+      </span>
     </button>
-    <button type="button" class="icon-btn" id="gear-btn" aria-label="Customize optional extras">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <button type="button" class="icon-btn" id="gear-btn" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="3"></circle>
-        <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"></path>
+        <path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.7 5.7l1.6 1.6M16.7 16.7l1.6 1.6M18.3 5.7l-1.6 1.6M7.3 16.7l-1.6 1.6"></path>
       </svg>
     </button>
   </header>
 
   <main>
     <section class="panel" id="panel-today" data-panel="today" role="tabpanel">
-      <div id="today-root">Loading workout…</div>
+      <div id="today-root" class="loading-skel" aria-busy="true">
+        <span class="sr-only">Loading today’s workout</span>
+        <div class="skel skel-date"></div>
+        <div class="skel skel-card"></div>
+        <div class="skel skel-card"></div>
+        <div class="skel skel-card short"></div>
+      </div>
     </section>
     <section class="panel" id="panel-week" data-panel="week" role="tabpanel" hidden>
       <div id="week-root"></div>
@@ -48,23 +56,19 @@
       <div id="odr-root"></div>
     </section>
     <section class="panel" id="panel-rink" data-panel="rink" role="tabpanel" hidden>
-      <div class="seg" role="group" aria-label="Rink view">
-        <button type="button" id="view-ice" data-rinkview="ice" aria-pressed="true">3D Ice</button>
-        <button type="button" id="view-cues" data-rinkview="cues" aria-pressed="false">Drill Cues</button>
-      </div>
       <div id="rink-ice">
         <div class="rink-frame">
           <div id="rink-stage" class="rink-stage" data-engine="loading"></div>
-          <p class="rink-loading" id="rink-loading">Setting the ice…</p>
+          <p class="rink-loading" id="rink-loading">Preparing the ice…</p>
           <div class="cam-toggle" role="group" aria-label="Camera">
-            <button type="button" id="cam-angled" data-camera="angled" aria-pressed="true">3D</button>
+            <button type="button" id="cam-angled" data-camera="angled" aria-pressed="true">Angled</button>
             <button type="button" id="cam-top" data-camera="top" aria-pressed="false">Top</button>
           </div>
-        </div>
-        <div class="chips">
-          <button type="button" data-preset="start-stop" id="preset-start-stop">Start-Stop Lines</button>
-          <button type="button" data-preset="crossover" id="preset-crossover">Crossover Paths</button>
-          <button type="button" data-preset="shooting" id="preset-shooting">Shooting Spots</button>
+          <div class="preset-float" role="group" aria-label="Drill presets">
+            <button type="button" data-preset="start-stop" id="preset-start-stop">Start-Stop</button>
+            <button type="button" data-preset="crossover" id="preset-crossover">Crossovers</button>
+            <button type="button" data-preset="shooting" id="preset-shooting">Shooting</button>
+          </div>
         </div>
         <p class="hint" id="rink-stats"></p>
         <p class="hint" id="rink-blurb"></p>
@@ -75,10 +79,10 @@
           <button type="button" id="tool-clear">Clear</button>
           <button type="button" id="tool-save">Save</button>
         </div>
-        <p class="hint" id="rink-hint">One finger orbits. Two fingers pan and zoom. Drag a cone or puck to move it.</p>
+        <p class="hint" id="rink-hint">Drag to look around. Pinch to zoom. Tap Cone or Puck, then the ice.</p>
         <p class="hint" id="rink-mode-note"></p>
       </div>
-      <div id="rink-cues" hidden></div>
+      <div id="rink-cues"></div>
     </section>
     <section class="panel" id="panel-progress" data-panel="progress" role="tabpanel" hidden>
       <div id="progress-root"></div>
@@ -87,30 +91,46 @@
 
   <nav class="tabbar" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-tab="today" aria-selected="true" aria-current="page">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"></path></svg>
+      <span class="tab-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"></path></svg>
+      </span>
       Today
     </button>
     <button type="button" role="tab" data-tab="week" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3.5V7M16 3.5V7M4 10h16"></path></svg>
+      <span class="tab-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3.5V7M16 3.5V7M4 10h16"></path></svg>
+      </span>
       Week
     </button>
     <button type="button" role="tab" data-tab="odr" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.6 4.2L18 9l-4.4 1.2L12 14.5 10.4 10.2 6 9l4.4-1.8L12 3zM6 14l.8 2.1L9 17l-2.2.6L6 20l-.8-2.4L3 17l2.2-.9L6 14zM18 13l.7 1.8 1.8.6-1.8.6L18 18l-.7-2-1.8-.6 1.8-.6L18 13z"></path></svg>
+      <span class="tab-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5c2.2-4 4.2-4 6.2 0s4 4 6.2 0 4-4 6.2 0"></path><path d="M12 4.5v3"></path><circle cx="12" cy="3.2" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+      </span>
       ODR
     </button>
     <button type="button" role="tab" data-tab="rink" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="5"></rect><path d="M12 6v12M7.5 6v12M16.5 6v12"></path></svg>
+      <span class="tab-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="5"></rect><path d="M12 6v12M7.2 8.2v7.6M16.8 8.2v7.6"></path></svg>
+      </span>
       Rink
     </button>
     <button type="button" role="tab" data-tab="progress" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-7M21 19H3"></path></svg>
+      <span class="tab-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 19V11M10 19V6M16 19v-6M21 19H3"></path></svg>
+      </span>
       Progress
     </button>
   </nav>
 
-  <dialog id="event-dialog">
+  <div id="rest-display" class="rest-float" hidden>
+    <span id="rest-count">0:45</span>
+    <button type="button" id="rest-stop">Stop</button>
+  </div>
+
+  <dialog id="event-dialog" class="sheet">
+    <div class="grab" aria-hidden="true"></div>
     <form id="event-form">
-      <h2>Add game / practice</h2>
+      <h2>Add game or practice</h2>
       <label class="field">Type
         <select name="type" id="event-type">
           <option value="game">Game</option>
@@ -132,7 +152,47 @@
     </form>
   </dialog>
 
-  <dialog id="odr-dialog">
+  <dialog id="cal-dialog" class="sheet">
+    <div class="grab" aria-hidden="true"></div>
+    <h2>Connect your schedule</h2>
+    <p class="muted">Hook up TeamSnap or Apple Calendar. Games stay on this phone, and you can refresh them anytime.</p>
+    <section class="connect-card">
+      <h3>TeamSnap</h3>
+      <ol>
+        <li>Open TeamSnap → Schedule → Subscribe / Export → Copy link.</li>
+        <li>Paste it below.</li>
+      </ol>
+      <label class="field">TeamSnap link
+        <input id="cal-teamsnap" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste TeamSnap link">
+      </label>
+      <button type="button" class="btn btn-primary" id="sync-teamsnap">Sync Schedule</button>
+      <p class="form-error" id="err-teamsnap"></p>
+    </section>
+    <section class="connect-card">
+      <h3>Apple Calendar</h3>
+      <ol>
+        <li>Open Apple Calendar → Calendars → tap (i) next to your hockey calendar → turn on Public Calendar → Share Link.</li>
+        <li>Paste it below.</li>
+      </ol>
+      <label class="field">Apple Calendar link
+        <input id="cal-apple" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste Apple Calendar link">
+      </label>
+      <button type="button" class="btn btn-primary" id="sync-apple">Sync Schedule</button>
+      <p class="form-error" id="err-apple"></p>
+    </section>
+    <p class="muted" id="cal-status"></p>
+    <button type="button" class="btn" id="cal-refresh" hidden>Refresh</button>
+    <div class="fallback">
+      <p class="kicker">If a link won’t connect</p>
+      <button type="button" class="btn" id="cal-file-btn">Import a downloaded calendar file instead</button>
+      <input id="ics-file" type="file" accept=".ics,text/calendar" hidden>
+      <button type="button" class="btn" id="cal-export">Add Hockey Schedule to Apple Calendar</button>
+    </div>
+    <button type="button" class="btn btn-primary" id="cal-done">Done</button>
+  </dialog>
+
+  <dialog id="odr-dialog" class="sheet">
+    <div class="grab" aria-hidden="true"></div>
     <form id="odr-form">
       <h2 id="odr-dialog-title">Add ODR slot</h2>
       <p class="muted" id="odr-schedule-note"></p>
@@ -150,7 +210,7 @@
         </select>
       </label>
       <label class="field">Name <input name="program" id="odr-program" type="text"></label>
-      <label class="toggle"><input type="checkbox" name="girls" id="odr-girls"> Girls only</label>
+      <label class="switch"><input type="checkbox" name="girls" id="odr-girls"><span class="switch-ui" aria-hidden="true"></span><span>Girls only</span></label>
       <div id="odr-when">
         <label class="field">Repeats
           <select name="repeat" id="odr-repeat">
@@ -183,15 +243,14 @@
     </form>
   </dialog>
 
-  <dialog id="gear-dialog">
-    <h2>Optional extras</h2>
-    <p class="muted">Turn these off anytime. Your workouts and schedule stay.</p>
-    <label class="toggle"><input type="checkbox" id="sheet-streak" data-extra="streak"> Daily streak</label>
-    <label class="toggle"><input type="checkbox" id="sheet-timer" data-extra="restTimer"> 45s / 60s rest timer</label>
-    <label class="toggle"><input type="checkbox" id="sheet-banner" data-extra="gameDayBanner"> Game-day banner</label>
-    <div class="btn-row" style="margin-top:12px">
-      <button type="button" class="btn btn-primary" id="gear-done">Done</button>
-    </div>
+  <dialog id="gear-dialog" class="sheet">
+    <div class="grab" aria-hidden="true"></div>
+    <h2>Settings</h2>
+    <p class="muted">Optional extras. Your workouts and schedule stay either way.</p>
+    <label class="switch"><input type="checkbox" id="sheet-streak" data-extra="streak"><span class="switch-ui" aria-hidden="true"></span><span>Daily streak</span></label>
+    <label class="switch"><input type="checkbox" id="sheet-timer" data-extra="restTimer"><span class="switch-ui" aria-hidden="true"></span><span>45s / 60s rest timer</span></label>
+    <label class="switch"><input type="checkbox" id="sheet-banner" data-extra="gameDayBanner"><span class="switch-ui" aria-hidden="true"></span><span>Game-day readiness banner</span></label>
+    <button type="button" class="btn btn-primary" id="gear-done">Done</button>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

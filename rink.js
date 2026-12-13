@@ -1,8 +1,8 @@
 import { clone, insideRink, presetLayout } from './logic.js';
 
 const CAM = {
-  angled: { pos: [168, 286, 36], target: [0, 0, 0] },
-  top: { pos: [0, 372, 6], target: [0, 0, 0] }
+  angled: { pos: [58, 286, 176], target: [0, 0, 0] },
+  top: { pos: [0, 470, 0.4], target: [0, 0, 0] }
 };
 
 export async function mountRink(container, hooks) {
@@ -29,27 +29,28 @@ function create3D(THREE, OrbitControls, container, layout, hooks) {
       antialias: true,
       alpha: false,
       powerPreference: 'high-performance',
+      preserveDrawingBuffer: true,
       failIfMajorPerformanceCaveat: false
     });
   } catch (err) {
     throw new Error('webgl');
   }
   if (!renderer.getContext()) throw new Error('webgl');
-  renderer.setClearColor(0x08131c, 1);
+  renderer.setClearColor(0x071018, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x08131c);
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 2500);
+  scene.background = new THREE.Color(0x071018);
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 2500);
   camera.position.set(...CAM.angled.pos);
 
-  const hemi = new THREE.HemisphereLight(0xf7fbff, 0xc5d0da, 1.2);
-  const key = new THREE.DirectionalLight(0xffffff, 1.15);
-  key.position.set(60, 140, 40);
-  const fill = new THREE.DirectionalLight(0xd5e8ff, 0.4);
-  fill.position.set(-50, 60, -30);
+  const hemi = new THREE.HemisphereLight(0xf4fbff, 0x9eb0c4, 1.15);
+  const key = new THREE.DirectionalLight(0xffffff, 1.45);
+  key.position.set(40, 210, 70);
+  const fill = new THREE.DirectionalLight(0xd7eeff, 0.55);
+  fill.position.set(-80, 70, -50);
   scene.add(hemi, key, fill);
 
   const iceSpace = new THREE.Group();
@@ -446,65 +447,141 @@ function create3D(THREE, OrbitControls, container, layout, hooks) {
   };
 }
 
+let iceStamp = null;
+
+function iceCanvas() {
+  if (iceStamp) return iceStamp;
+  const w = 2000;
+  const h = 850;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  const sx = w / 200;
+  const X = (x) => (x + 100) * sx;
+  const Y = (z) => (42.5 - z) * (h / 85);
+  const RED = '#d3111a';
+  const BLUE = '#1450b8';
+
+  const grad = ctx.createLinearGradient(0, 0, w * 0.15, h);
+  grad.addColorStop(0, '#f8fcff');
+  grad.addColorStop(0.42, '#e6f4fc');
+  grad.addColorStop(1, '#d2e9f6');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  const sheen = ctx.createRadialGradient(w * 0.38, h * 0.34, sx * 6, w * 0.48, h * 0.48, w * 0.46);
+  sheen.addColorStop(0, 'rgba(255,255,255,0.62)');
+  sheen.addColorStop(0.32, 'rgba(255,255,255,0.14)');
+  sheen.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = sheen;
+  ctx.fillRect(0, 0, w, h);
+
+  const shade = ctx.createRadialGradient(w / 2, h / 2, h * 0.15, w / 2, h / 2, w * 0.58);
+  shade.addColorStop(0, 'rgba(255,255,255,0)');
+  shade.addColorStop(1, 'rgba(90, 150, 185, 0.16)');
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, w, h);
+
+  const line = (x1, z1, x2, z2, color, widthFt) => {
+    ctx.beginPath();
+    ctx.moveTo(X(x1), Y(z1));
+    ctx.lineTo(X(x2), Y(z2));
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(2, widthFt * sx);
+    ctx.lineCap = 'butt';
+    ctx.stroke();
+  };
+  const circle = (x, z, radius, color, widthFt) => {
+    ctx.beginPath();
+    ctx.arc(X(x), Y(z), radius * sx, 0, Math.PI * 2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(2, widthFt * sx);
+    ctx.stroke();
+  };
+  const dot = (x, z, radius, color) => {
+    ctx.beginPath();
+    ctx.arc(X(x), Y(z), radius * sx, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  };
+  const crease = (sign) => {
+    ctx.beginPath();
+    const cx = X(sign * 89);
+    const cy = Y(0);
+    const radius = 6 * sx;
+    if (sign > 0) ctx.arc(cx, cy, radius, Math.PI / 2, Math.PI * 1.5, false);
+    else ctx.arc(cx, cy, radius, -Math.PI / 2, Math.PI / 2, false);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(186, 222, 240, 0.96)';
+    ctx.fill();
+    ctx.lineWidth = Math.max(3, 1.05 * sx);
+    ctx.strokeStyle = RED;
+    ctx.stroke();
+  };
+
+  crease(1);
+  crease(-1);
+  line(0, -42.2, 0, 42.2, RED, 2.5);
+  line(25, -42.2, 25, 42.2, BLUE, 2.5);
+  line(-25, -42.2, -25, 42.2, BLUE, 2.5);
+  line(89, -33.2, 89, 33.2, RED, 1.35);
+  line(-89, -33.2, -89, 33.2, RED, 1.35);
+  circle(0, 0, 15, RED, 1.15);
+  dot(0, 0, 2.1, RED);
+  for (const sxn of [-1, 1]) {
+    for (const szn of [-1, 1]) {
+      const x = 69 * sxn;
+      const z = 20.5 * szn;
+      circle(x, z, 15, RED, 1.15);
+      dot(x, z, 2.1, RED);
+      dot(20 * sxn, z, 1.7, RED);
+      for (const dir of [-1, 1]) {
+        line(x + dir * 16.6, z - 4.3, x + dir * 16.6, z - 1.7, RED, 0.85);
+        line(x + dir * 16.6, z + 1.7, x + dir * 16.6, z + 4.3, RED, 0.85);
+      }
+    }
+  }
+  iceStamp = canvas;
+  return canvas;
+}
+
 function buildStaticIce(THREE, iceSpace) {
-  const iceGeo = new THREE.ShapeGeometry(roundedShape(THREE, 100, 42.5, 28), 20);
+  const texture = new THREE.CanvasTexture(iceCanvas());
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  texture.needsUpdate = true;
+  const iceGeo = new THREE.ShapeGeometry(roundedShape(THREE, 100, 42.5, 28), 28);
+  const uv = iceGeo.getAttribute('uv');
+  for (let i = 0; i < uv.count; i += 1) {
+    uv.setXY(i, (uv.getX(i) + 100) / 200, (uv.getY(i) + 42.5) / 85);
+  }
+  uv.needsUpdate = true;
   iceGeo.rotateX(-Math.PI / 2);
   iceGeo.scale(1, 1, -1);
   iceGeo.computeVertexNormals();
-  const ice = new THREE.Mesh(iceGeo, new THREE.MeshBasicMaterial({ color: 0xe7f6fd, side: THREE.DoubleSide }));
+  const ice = new THREE.Mesh(iceGeo, new THREE.MeshBasicMaterial({
+    map: texture,
+    side: THREE.DoubleSide
+  }));
   ice.position.y = 0.04;
   iceSpace.add(ice);
 
+  const gloss = new THREE.Mesh(iceGeo.clone(), new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.07,
+    roughness: 0.06,
+    metalness: 0,
+    clearcoat: 1,
+    clearcoatRoughness: 0.1,
+    depthWrite: false,
+    side: THREE.DoubleSide
+  }));
+  gloss.position.y = 0.09;
+  iceSpace.add(gloss);
+
   addRails(THREE, iceSpace);
-
-  const line = (x, z, lenX, lenZ, color, y = 0.12) => {
-    const mesh = new THREE.Mesh(
-      new THREE.BoxGeometry(lenX, 0.045, lenZ),
-      new THREE.MeshBasicMaterial({ color })
-    );
-    mesh.position.set(x, y, z);
-    iceSpace.add(mesh);
-  };
-  line(0, 0, 2.15, 82, 0xe10600);
-  line(25, 0, 2.15, 82, 0x1d4ed8);
-  line(-25, 0, 2.15, 82, 0x1d4ed8);
-  line(89, 0, 0.7, 68, 0xe10600);
-  line(-89, 0, 0.7, 68, 0xe10600);
-
-  const ring = (x, z, radius, color, tube = 0.5) => {
-    const geo = new THREE.RingGeometry(radius - tube, radius + tube, 72);
-    geo.rotateX(-Math.PI / 2);
-    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
-    mesh.position.set(x, 0.13, z);
-    iceSpace.add(mesh);
-  };
-  const dot = (x, z, radius, color) => {
-    const geo = new THREE.CircleGeometry(radius, 20);
-    geo.rotateX(-Math.PI / 2);
-    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color }));
-    mesh.position.set(x, 0.15, z);
-    iceSpace.add(mesh);
-  };
-  ring(0, 0, 15, 0xe10600, 0.42);
-  dot(0, 0, 1.15, 0xe10600);
-  for (const sx of [-1, 1]) {
-    for (const sz of [-1, 1]) {
-      ring(69 * sx, 20.5 * sz, 15, 0xe10600, 0.42);
-      dot(69 * sx, 20.5 * sz, 1.15, 0xe10600);
-      dot(20 * sx, 20.5 * sz, 1.05, 0xe10600);
-    }
-  }
-  for (const x of [-69, 69]) {
-    for (const z of [-20.5, 20.5]) {
-      line(x - 15.9, z - 2.3, 0.42, 2.15, 0xe10600, 0.14);
-      line(x - 15.9, z + 2.3, 0.42, 2.15, 0xe10600, 0.14);
-      line(x + 15.9, z - 2.3, 0.42, 2.15, 0xe10600, 0.14);
-      line(x + 15.9, z + 2.3, 0.42, 2.15, 0xe10600, 0.14);
-    }
-  }
-
-  addCrease(THREE, iceSpace, 1);
-  addCrease(THREE, iceSpace, -1);
   addGoal(THREE, iceSpace, 1);
   addGoal(THREE, iceSpace, -1);
 }
@@ -526,15 +603,25 @@ function roundedShape(THREE, hw, hh, radius) {
 
 function addRails(THREE, iceSpace) {
   const layers = [
-    { y: 0.28, h: 0.56, color: 0xf0c014, radius: 29.05, thick: 2.15 },
-    { y: 2.05, h: 2.95, color: 0xf6f8fb, radius: 29.15, thick: 2.25 },
-    { y: 3.7, h: 0.36, color: 0x173556, radius: 29.2, thick: 2.3 }
+    { y: 0.55, h: 1.0, color: 0xf0c014, radius: 29.15, thick: 1.9, rough: 0.38, metal: 0.12 },
+    { y: 2.35, h: 2.6, color: 0xf7f8fb, radius: 29.35, thick: 2.05, rough: 0.48, metal: 0.03 },
+    { y: 3.8, h: 0.32, color: 0xc8102e, radius: 29.45, thick: 2.15, rough: 0.4, metal: 0.1 },
+    { y: 6.15, h: 4.2, color: 0xd7f4ff, radius: 29.7, thick: 0.38, rough: 0.04, metal: 0, opacity: 0.2, overlap: 0.02 },
+    { y: 8.4, h: 0.26, color: 0x163044, radius: 29.78, thick: 0.72, rough: 0.32, metal: 0.22 }
   ];
   for (const layer of layers) addRail(THREE, iceSpace, layer);
 }
 
 function addRail(THREE, iceSpace, layer) {
-  const mat = new THREE.MeshStandardMaterial({ color: layer.color, roughness: 0.55, metalness: 0.02 });
+  const mat = new THREE.MeshStandardMaterial({
+    color: layer.color,
+    roughness: layer.rough ?? 0.46,
+    metalness: layer.metal ?? 0.04,
+    transparent: layer.opacity != null && layer.opacity < 1,
+    opacity: layer.opacity ?? 1,
+    depthWrite: layer.opacity == null || layer.opacity >= 1,
+    side: layer.opacity != null && layer.opacity < 1 ? THREE.DoubleSide : THREE.FrontSide
+  });
   const thick = layer.thick;
   const endLen = 29;
   const sideLen = 144;
@@ -554,13 +641,13 @@ function addRail(THREE, iceSpace, layer) {
     { c: [-72, -14.5], a0: Math.PI, a1: Math.PI * 1.5 },
     { c: [72, -14.5], a0: Math.PI * 1.5, a1: Math.PI * 2 }
   ];
-  const steps = 7;
+  const steps = 12;
   for (const corner of corners) {
     for (let i = 0; i < steps; i += 1) {
       const t0 = corner.a0 + ((corner.a1 - corner.a0) * i) / steps;
       const t1 = corner.a0 + ((corner.a1 - corner.a0) * (i + 1)) / steps;
       const tm = (t0 + t1) / 2;
-      const arc = Math.abs(t1 - t0) * layer.radius + 0.45;
+      const arc = Math.abs(t1 - t0) * layer.radius + (layer.overlap ?? 0.28);
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(arc, layer.h, thick), mat);
       mesh.position.set(
         corner.c[0] + Math.cos(tm) * layer.radius,
@@ -590,21 +677,62 @@ function addCrease(THREE, iceSpace, sign) {
 
 function addGoal(THREE, iceSpace, sign) {
   const group = new THREE.Group();
-  const red = new THREE.MeshStandardMaterial({ color: 0xd10f0f, roughness: 0.4, metalness: 0.25 });
-  const postGeo = new THREE.BoxGeometry(0.32, 4, 0.32);
-  const left = new THREE.Mesh(postGeo, red);
-  left.position.set(0, 2, -3);
-  const right = new THREE.Mesh(postGeo, red);
-  right.position.set(0, 2, 3);
-  const cross = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 6.3), red);
-  cross.position.set(0, 4, 0);
-  const net = new THREE.Mesh(
-    new THREE.BoxGeometry(2.4, 3.5, 6),
-    new THREE.MeshStandardMaterial({ color: 0xf2f5f7, transparent: true, opacity: 0.28, roughness: 0.85 })
+  const red = new THREE.MeshStandardMaterial({ color: 0xd3111a, roughness: 0.32, metalness: 0.42 });
+  const meshMat = new THREE.MeshStandardMaterial({
+    color: 0xf7f8f8,
+    roughness: 0.45,
+    metalness: 0.08,
+    transparent: true,
+    opacity: 0.72,
+    side: THREE.DoubleSide
+  });
+  const post = (x, z) => {
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 4, 12), red);
+    mesh.position.set(x, 2, z);
+    return mesh;
+  };
+  const spanZ = (x, y, length) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, length), red);
+    mesh.position.set(x, y, 0);
+    return mesh;
+  };
+  const spanX = (x, z, length) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(length, 0.16, 0.16), red);
+    mesh.position.set(x, 4, z);
+    return mesh;
+  };
+  const depth = 3.15;
+  const back = sign * depth;
+  group.add(
+    post(0, -3),
+    post(0, 3),
+    post(back, -3),
+    post(back, 3),
+    spanZ(0, 4, 6.2),
+    spanZ(back, 4, 6.2),
+    spanZ(0, 0.12, 6.2),
+    spanX(sign * depth * 0.5, -3, depth),
+    spanX(sign * depth * 0.5, 3, depth)
   );
-  net.position.set(sign * 1.35, 1.75, 0);
-  group.add(left, right, cross, net);
-  group.position.set(sign * 89.15, 0, 0);
+  for (let i = 0; i <= 6; i += 1) {
+    const z = -3 + i;
+    const vertical = new THREE.Mesh(new THREE.BoxGeometry(0.045, 3.75, 0.045), meshMat);
+    vertical.position.set(back, 1.95, z);
+    group.add(vertical);
+  }
+  for (let i = 1; i <= 4; i += 1) {
+    const horizontal = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 6), meshMat);
+    horizontal.position.set(back, (4 * i) / 5, 0);
+    group.add(horizontal);
+  }
+  for (const side of [-3, 3]) {
+    for (let i = 1; i <= 3; i += 1) {
+      const vertical = new THREE.Mesh(new THREE.BoxGeometry(0.04, 3.5, 0.04), meshMat);
+      vertical.position.set(sign * depth * (i / 4), 1.9, side);
+      group.add(vertical);
+    }
+  }
+  group.position.set(sign * 89.05, 0.05, 0);
   iceSpace.add(group);
 }
 
@@ -641,9 +769,12 @@ function create2D(container, layout, hooks) {
     draw();
   }
   function fit() {
-    const pad = 18 * (window.devicePixelRatio || 1);
-    view.scale = Math.min((canvas.height - pad * 2) / 210, (canvas.width - pad * 2) / 100);
-    view.x = 0;
+    const dpr = window.devicePixelRatio || 1;
+    const padX = 18 * dpr;
+    const padTop = 74 * dpr;
+    const padBot = 16 * dpr;
+    view.scale = Math.min((canvas.height - padTop - padBot) / 208, (canvas.width - padX * 2) / 96);
+    view.x = 100 - ((canvas.height / 2) - padTop) / view.scale;
     view.z = 0;
   }
   function toScreen(x, z) {
@@ -681,30 +812,70 @@ function create2D(container, layout, hooks) {
     }
     return best;
   }
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#08131c';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    traceRink();
-    ctx.fillStyle = '#e7f6fd';
-    ctx.fill();
-    ctx.lineWidth = Math.max(2, view.scale * 0.35);
-    ctx.strokeStyle = '#d5e2ea';
+  function drawNetFlat(sign) {
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#d3111a';
+    ctx.lineWidth = Math.max(1.6, view.scale * 0.22);
+    const mouthL = toScreen(sign * 89, -3);
+    const mouthR = toScreen(sign * 89, 3);
+    const backL = toScreen(sign * 92.1, -3);
+    const backR = toScreen(sign * 92.1, 3);
+    ctx.beginPath();
+    ctx.moveTo(mouthL.sx, mouthL.sy);
+    ctx.lineTo(mouthR.sx, mouthR.sy);
+    ctx.lineTo(backR.sx, backR.sy);
+    ctx.lineTo(backL.sx, backL.sy);
+    ctx.closePath();
     ctx.stroke();
-    strokeLine(0, -41, 0, 41, '#e10600', 2.1);
-    strokeLine(25, -41, 25, 41, '#1d4ed8', 2.1);
-    strokeLine(-25, -41, -25, 41, '#1d4ed8', 2.1);
-    strokeLine(89, -34, 89, 34, '#e10600', 0.8);
-    strokeLine(-89, -34, -89, 34, '#e10600', 0.8);
-    drawCircle(0, 0, 15, '#e10600');
-    fillDot(0, 0, 1.15, '#e10600');
-    for (const sx of [-1, 1]) {
-      for (const sz of [-1, 1]) {
-        drawCircle(69 * sx, 20.5 * sz, 15, '#e10600');
-        fillDot(69 * sx, 20.5 * sz, 1.15, '#e10600');
-        fillDot(20 * sx, 20.5 * sz, 1.05, '#e10600');
-      }
+    ctx.strokeStyle = 'rgba(247,248,248,0.9)';
+    ctx.lineWidth = Math.max(1, view.scale * 0.08);
+    for (let i = 1; i <= 5; i += 1) {
+      const z = -3 + (6 * i) / 6;
+      const a = toScreen(sign * 89, z);
+      const b = toScreen(sign * 92.1, z);
+      ctx.beginPath();
+      ctx.moveTo(a.sx, a.sy);
+      ctx.lineTo(b.sx, b.sy);
+      ctx.stroke();
     }
+    ctx.restore();
+  }
+  function draw() {
+    const stamp = iceCanvas();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#071018';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    traceRink();
+    ctx.clip();
+    const scale = view.scale;
+    ctx.setTransform(
+      0,
+      -(200 / stamp.width) * scale,
+      -(85 / stamp.height) * scale,
+      0,
+      canvas.width / 2 + (42.5 - view.z) * scale,
+      canvas.height / 2 + (100 + view.x) * scale
+    );
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(stamp, 0, 0);
+    ctx.restore();
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    traceRink();
+    ctx.strokeStyle = '#f0c014';
+    ctx.lineWidth = Math.max(5, view.scale * 1.7);
+    ctx.stroke();
+    traceRink();
+    ctx.strokeStyle = 'rgba(236, 244, 248, 0.92)';
+    ctx.lineWidth = Math.max(2, view.scale * 0.55);
+    ctx.stroke();
+    ctx.restore();
+    drawNetFlat(1);
+    drawNetFlat(-1);
     for (const path of layout.paths || []) {
       if (!path.points || path.points.length < 2) continue;
       ctx.beginPath();
@@ -714,7 +885,9 @@ function create2D(container, layout, hooks) {
         else ctx.lineTo(p.sx, p.sy);
       });
       ctx.strokeStyle = path.color || '#ff7a12';
-      ctx.lineWidth = Math.max(2, view.scale * 1.3);
+      ctx.lineWidth = Math.max(2.5, view.scale * 1.15);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.stroke();
     }
     for (const mark of layout.targets) drawTarget(mark);
